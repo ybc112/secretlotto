@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecretLotto - Privacy-Preserving Blockchain Lottery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-dice"></i>
+                <span>SecretLotto</span>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-item active" data-tab="home">
+                    <i class="fas fa-home"></i>
+                    Home
+                </button>
+                <button class="nav-item" data-tab="create">
+                    <i class="fas fa-plus-circle"></i>
+                    Create Lottery
+                </button>
+                <button class="nav-item" data-tab="join">
+                    <i class="fas fa-ticket-alt"></i>
+                    Join Lottery
+                </button>
+                <button class="nav-item" data-tab="history">
+                    <i class="fas fa-history"></i>
+                    History
+                </button>
+            </div>
+            <div class="wallet-section">
+                <button id="connectWallet" class="btn btn-primary">
+                    <i class="fas fa-wallet"></i>
+                    Connect Wallet
+                </button>
+                <div id="walletInfo" class="wallet-info" style="display: none;">
+                    <div class="wallet-address" id="walletAddress"></div>
+                    <div class="wallet-balance" id="walletBalance"></div>
+                    <button id="disconnectWallet" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Disconnect
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>🎲 SecretLotto</h1>
+                    <p>Privacy-Preserving Blockchain Lottery Platform</p>
+                    <div class="hero-stats">
+                        <div class="stat-card">
+                            <h3 id="totalRounds">0</h3>
+                            <p>Total Rounds</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="activeRounds">0</h3>
+                            <p>Active</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="totalPrize">0 ETH</h3>
+                            <p>Total Prize Pool</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Lotteries -->
+            <div class="active-lotteries">
+                <h2>🔥 Active Lotteries</h2>
+                <div id="activeLotteryList" class="lottery-grid">
+                    <!-- Dynamically loaded active lotteries -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Create Lottery Section -->
+        <section id="create" class="section">
+            <div class="section-header">
+                <h2>🎯 Create New Lottery</h2>
+                <p>Set lottery parameters and start a new round</p>
+            </div>
+
+            <div class="create-form-container">
+                <form id="createLotteryForm" class="create-form">
+                    <div class="form-group">
+                        <label for="ticketPrice">
+                            <i class="fas fa-ticket-alt"></i>
+                            Ticket Price (ETH)
+                        </label>
+                        <input type="number" id="ticketPrice" step="0.001" min="0.001" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="duration">
+                            <i class="fas fa-clock"></i>
+                            Duration (hours)
+                        </label>
+                        <input type="number" id="duration" min="1" max="168" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="maxParticipants">
+                            <i class="fas fa-users"></i>
+                            Max Participants
+                        </label>
+                        <input type="number" id="maxParticipants" min="2" max="1000" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-large">
+                        <i class="fas fa-plus"></i>
+                        Create Lottery
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Join Lottery Section -->
+        <section id="participate" class="section">
+            <div class="section-header">
+                <h2>🎫 Join Lottery</h2>
+                <p>Choose your lucky number and participate</p>
+            </div>
+
+            <div class="participate-container">
+                <div class="lottery-selector">
+                    <label for="selectedRound">Select Lottery Round:</label>
+                    <select id="selectedRound">
+                        <option value="">Please select a lottery round</option>
+                    </select>
+                </div>
+
+                <div id="participateForm" class="participate-form hidden">
+                    <div class="lottery-info">
+                        <div class="info-card">
+                            <h3>Lottery Information</h3>
+                            <div class="info-details">
+                                <p><strong>Ticket Price:</strong> <span id="displayTicketPrice">-</span> ETH</p>
+                                <p><strong>Participants:</strong> <span id="displayParticipants">-</span> / <span id="displayMaxParticipants">-</span></p>
+                                <p><strong>End Time:</strong> <span id="displayEndTime">-</span></p>
+                                <p><strong>Prize Pool:</strong> <span id="displayPrizePool">-</span> ETH</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ticket-selection">
+                        <label for="ticketNumber">
+                            <i class="fas fa-hashtag"></i>
+                            Choose Your Lucky Number (1-999999)
+                        </label>
+                        <input type="number" id="ticketNumber" min="1" max="999999" required>
+                        <button id="joinLotteryBtn" class="btn btn-primary btn-large">
+                            <i class="fas fa-ticket-alt"></i>
+                            Buy Ticket
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="section">
+            <div class="section-header">
+                <h2>📊 History</h2>
+                <p>View all lottery records and your participation history</p>
+            </div>
+
+            <div class="history-container">
+                <div class="history-tabs">
+                    <button class="tab-btn active" data-tab="all">All Lotteries</button>
+                    <button class="tab-btn" data-tab="my">My Participation</button>
+                    <button class="tab-btn" data-tab="winnings">My Winnings</button>
+                </div>
+
+                <div class="tab-content">
+                    <div id="allHistory" class="tab-pane active">
+                        <div id="allLotteryHistory" class="history-list">
+                            <!-- Dynamically loaded history records -->
+                        </div>
+                    </div>
+
+                    <div id="myHistory" class="tab-pane">
+                        <div id="myLotteryHistory" class="history-list">
+                            <!-- Dynamically loaded my participation records -->
+                        </div>
+                    </div>
+
+                    <div id="winnings" class="tab-pane">
+                        <div class="winnings-summary">
+                            <div class="winnings-card">
+                                <h3>Available Winnings</h3>
+                                <div class="winnings-amount">
+                                    <span id="availableWinnings">0</span> ETH
+                                </div>
+                                <button id="withdrawBtn" class="btn btn-success">
+                                    <i class="fas fa-download"></i>
+                                    Withdraw Winnings
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Modal -->
+    <div id="loadingModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="loading-spinner"></div>
+            <p id="loadingText">Processing...</p>
+        </div>
+    </div>
+
+    <!-- Message Toast -->
+    <div id="messageToast" class="toast hidden">
+        <div class="toast-content">
+            <span id="toastMessage"></span>
+            <button id="closeToast" class="toast-close">&times;</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script src="./app.js"></script>
+</body>
+</html>
